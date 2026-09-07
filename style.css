@@ -1,0 +1,61 @@
+ /*Good browser defaults*/
+ * {
+    margin: 0;
+    padding: 0; 
+    box-sizing: border-box;
+ }
+
+ nav a.active {
+    color: white; 
+    text-decoration: underline;
+ }
+
+ body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: black;
+    background: #fff;
+ }
+
+ header {
+    background-color: green;
+    padding: 10px;
+ }
+
+ nav ul {
+    display: flex;
+    font-size: 1.5rem; 
+    list-style: none; 
+    margin: 10px; 
+    padding: 10px; 
+    gap: 40px;
+ }
+ 
+ nav a {
+    text-decoration: none;
+    color: yellow;
+ }
+
+ main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px; 
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+ }
+
+ section {
+    background-color: lightblue;
+    border: 2px solid darkblue;
+    padding: 10px;
+ }
+
+ section h2 {
+    margin-bottom: 10px;
+ }
+
+ footer {
+    font-size: 2rem;
+    flex-direction: column;
+ }
