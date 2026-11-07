@@ -125,7 +125,7 @@
 .float--mojarra    { width: 32%; right: -6%; top: -10%; --rot: 7deg;  --from-x: 60px;  --delay: .15s; }
 .float--enchiladas { width: 30%; left: -4%;  bottom: -16%; --rot: 6deg; --from-y: 60px; --delay: .25s; }
 .float--aguachile  { width: 29%; right: -5%; bottom: -18%; --rot: -6deg; --from-y: 60px; --delay: .35s; }
-.float--steak      { width: 22%; left: 50%; top: -7%; margin-left: -11%; --rot: 3deg; --from-y: -50px; --delay: .45s; }
+.float--steak      { width: 22%; left: 50%; top: -3%; margin-left: -11%; --rot: 3deg; --from-y: -50px; --delay: .45s; }
 @media (max-height: 760px) { .float--steak { display: none; } }   /* not enough room above the logo */
 
 
