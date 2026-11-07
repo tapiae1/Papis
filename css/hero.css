@@ -1,0 +1,312 @@
+/* ============================================================
+   Papi's Mex Grill & Bar — Hero slideshow
+   ------------------------------------------------------------
+   1. Brand colors + sizes   (edit these first)
+   2. Demo header            (delete if you use your own header)
+   3. Hero frame + slides
+   4. Slide 1 – food spread
+   5. Slide 2 – photo
+   6. Slide 3 – collage
+   7. Slide 4 – bar / drinks
+   8. Buttons
+   9. Arrows, dots, pause
+  10. Mobile
+   ============================================================ */
+
+/* ---------- 1. Brand colors + sizes ---------- */
+:root {
+  --papis-red:       #dc4f31;   /* sampled from the logo */
+  --papis-red-dark:  #b83c22;
+  --papis-black:     #141010;
+  --papis-cream:     #fff8ee;
+  --papis-turquoise: #1fa3ae;
+  --papis-yellow:    #f6b93b;
+
+  --hero-height: clamp(520px, 82vh, 880px);
+  --hero-fade:   900ms;         /* crossfade speed between slides */
+  --font-display: "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+}
+
+
+
+/* ---------- 3. Hero frame + slides ---------- */
+.hero {
+  position: relative;
+  height: var(--hero-height);
+  overflow: hidden;
+  background: var(--papis-black);
+  isolation: isolate;
+}
+.hero__track { position: absolute; inset: 0; }
+
+/* Every slide is stacked on top of each other; only the active one is visible */
+.hero__slide {
+  position: absolute; inset: 0;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--hero-fade) ease, visibility 0s linear var(--hero-fade);
+  overflow: hidden;
+}
+.hero__slide.is-active {
+  opacity: 1; visibility: visible;
+  transition: opacity var(--hero-fade) ease, visibility 0s;
+  z-index: 1;
+}
+
+.hero__content {
+  position: absolute; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+}
+.hero__content--center { inset: 0; justify-content: center; padding: 2rem; }
+.hero__content--top    { left: 50%; top: 9%; transform: translateX(-50%); width: min(560px, 80%); }
+.hero__content--left   { left: clamp(1.5rem, 7vw, 7rem); top: 50%; transform: translateY(-50%); align-items: flex-start; width: min(520px, 80%); }
+.hero__content--badge  { left: 50%; bottom: 5.6rem; transform: translateX(-50%); }
+
+.hero__logo {
+  width: min(520px, 70vw); height: auto;
+  filter: drop-shadow(0 6px 18px rgb(0 0 0 / .25));
+}
+.hero__buttons { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+
+/* Content animates in each time its slide becomes active */
+.hero__slide .hero__content > * { opacity: 0; transform: translateY(18px); }
+.hero__slide.is-active .hero__content > * {
+  animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.hero__slide.is-active .hero__content > *:nth-child(2) { animation-delay: .12s; }
+.hero__slide.is-active .hero__content > *:nth-child(3) { animation-delay: .24s; }
+.hero__slide.is-active .hero__content > *:nth-child(4) { animation-delay: .36s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* The slide that is fading OUT keeps its finished look (no snapping back) */
+.hero__slide.is-leaving { z-index: 0; }
+.hero__slide.is-leaving .hero__content > *,
+.hero__slide.is-leaving .tile { opacity: 1; transform: none; }
+.hero__slide.is-leaving .float { opacity: 1; transform: rotate(var(--rot, 0deg)); }
+
+/* Floating cut-out food/drinks: pop in, then gently bob */
+.float {
+  position: absolute; z-index: 2;
+  height: auto; pointer-events: none; user-select: none;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / .28));
+  opacity: 0;
+  transform: translate(var(--from-x, 0), var(--from-y, 40px)) rotate(var(--rot, 0deg)) scale(.92);
+}
+.hero__slide.is-active .float {
+  animation:
+    float-in 1s cubic-bezier(.2,.8,.2,1) var(--delay, 0s) forwards,
+    bob 6s ease-in-out calc(var(--delay, 0s) + 1s) infinite;
+}
+@keyframes float-in {
+  to { opacity: 1; transform: translate(0, 0) rotate(var(--rot, 0deg)) scale(1); }
+}
+@keyframes bob {
+  0%, 100% { opacity: 1; transform: translate(0, 0)    rotate(var(--rot, 0deg)); }
+  50%      { opacity: 1; transform: translate(0, -10px) rotate(calc(var(--rot, 0deg) + 1.5deg)); }
+}
+
+/* Zig-zag trim (Mexican textile feel). Color via --zz-color */
+.zigzag {
+  display: block; width: min(560px, 74vw); height: 14px;
+  --zz-color: #fff;
+  background:
+    linear-gradient(135deg, var(--zz-color) 25%, transparent 25%) -7px 0 / 14px 14px,
+    linear-gradient(225deg, var(--zz-color) 25%, transparent 25%) -7px 0 / 14px 14px;
+  opacity: .9;
+}
+
+
+/* ---------- 4. Slide 1 — food spread ---------- */
+.hero__slide--spread {
+  background:
+    radial-gradient(ellipse at center, rgb(255 255 255 / .18), transparent 60%),
+    var(--papis-turquoise);
+}
+.float--fajitas    { width: 33%; left: -5%;  top: -14%; --rot: -8deg; --from-x: -60px; --delay: .05s; }
+.float--mojarra    { width: 32%; right: -6%; top: -10%; --rot: 7deg;  --from-x: 60px;  --delay: .15s; }
+.float--enchiladas { width: 30%; left: -4%;  bottom: -16%; --rot: 6deg; --from-y: 60px; --delay: .25s; }
+.float--aguachile  { width: 29%; right: -5%; bottom: -18%; --rot: -6deg; --from-y: 60px; --delay: .35s; }
+.float--steak      { width: 22%; left: 50%; top: -7%; margin-left: -11%; --rot: 3deg; --from-y: -50px; --delay: .45s; }
+@media (max-height: 760px) { .float--steak { display: none; } }   /* not enough room above the logo */
+
+
+/* ---------- 5. Slide 2 — photo ---------- */
+.hero__bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 70% 55%;
+  transform: scale(1.08);
+}
+/* slow "Ken Burns" zoom while active */
+.hero__slide.is-active .hero__bg { animation: kenburns 9s ease-out forwards; }
+@keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+.hero__slide--photo::after {          /* dark fade so logo/buttons are readable */
+  content: ""; position: absolute; inset: 0; z-index: 3;
+  background: linear-gradient(90deg, rgb(10 8 8 / .88) 0%, rgb(10 8 8 / .55) 38%, transparent 70%);
+}
+.hero__slide--photo .hero__logo { width: min(460px, 70vw); }
+
+
+/* ---------- 6. Slide 3 — collage ---------- */
+.hero__slide--collage { background: var(--papis-black); }
+.collage {
+  position: absolute; inset: 0;
+  display: grid; gap: 10px; padding: 10px;
+  grid-template-columns: 1.1fr 1.3fr 1fr 1.1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "a b b c"
+    "a d e c";
+}
+.tile { margin: 0; overflow: hidden; border-radius: 6px; position: relative; }
+.tile--a { grid-area: a; } .tile--b { grid-area: b; } .tile--c { grid-area: c; }
+.tile--d { grid-area: d; } .tile--e { grid-area: e; }
+.tile img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transform: scale(1.08); transition: transform 6s ease-out;
+}
+.hero__slide.is-active .tile img { transform: scale(1); }
+.tile--color img { object-fit: contain; padding: 8% 6% 4%; filter: drop-shadow(0 14px 18px rgb(0 0 0 / .35)); }
+.tile--c { background: radial-gradient(circle at 50% 40%, #e8664a, var(--papis-red-dark)); }
+.tile--e { background: radial-gradient(circle at 50% 40%, #3cc2cc, #16808a); }
+
+/* tiles fade in one after another */
+.hero__slide--collage .tile { opacity: 0; }
+.hero__slide--collage.is-active .tile { animation: rise .7s ease forwards; }
+.hero__slide--collage.is-active .tile--b { animation-delay: .1s; }
+.hero__slide--collage.is-active .tile--c { animation-delay: .2s; }
+.hero__slide--collage.is-active .tile--d { animation-delay: .3s; }
+.hero__slide--collage.is-active .tile--e { animation-delay: .4s; }
+
+.hero__content--badge .hero__buttons {
+  background: rgb(20 16 16 / .72); backdrop-filter: blur(6px);
+  padding: .75rem; border-radius: 999px;
+}
+
+
+/* ---------- 7. Slide 4 — bar / drinks ---------- */
+.hero__slide--bar {
+  background:
+    radial-gradient(ellipse at 50% 30%, #ffd77a, transparent 65%),
+    var(--papis-yellow);
+}
+.hero__slide--bar::before,
+.hero__slide--bar::after {             /* red zig-zag trim top + bottom */
+  content: ""; position: absolute; left: 0; right: 0; height: 18px; z-index: 1;
+  --zz-color: var(--papis-red);
+  background:
+    linear-gradient(135deg, var(--zz-color) 25%, transparent 25%) -9px 0 / 18px 18px,
+    linear-gradient(225deg, var(--zz-color) 25%, transparent 25%) -9px 0 / 18px 18px;
+}
+.hero__slide--bar::before { top: 0; transform: scaleY(-1); }
+.hero__slide--bar::after  { bottom: 0; }
+
+.float--beer      { height: 52%; width: auto; left: 4%;   bottom: 4%;  --rot: -6deg; --delay: .05s; }
+.float--margarita { height: 58%; width: auto; left: 21%;  bottom: 2%;  --rot: 4deg;  --delay: .15s; }
+.float--mangonada { height: 58%; width: auto; right: 20%; bottom: 3%;  --rot: -4deg; --delay: .25s; }
+.float--wine      { height: 62%; width: auto; right: 5%;  bottom: 4%;  --rot: 6deg;  --delay: .35s; }
+.hero__slide--bar .hero__logo { width: min(440px, 64vw); }
+
+
+/* ---------- 8. Buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-display); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em; font-size: 1rem;
+  padding: .85rem 1.6rem; border-radius: 999px; border: 2px solid transparent;
+  text-decoration: none; transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.btn--red     { background: var(--papis-red);   color: #fff; }
+.btn--red:hover { background: var(--papis-red-dark); }
+.btn--dark    { background: var(--papis-black); color: #fff; }
+.btn--light   { background: var(--papis-cream); color: var(--papis-black); }
+.btn--outline { border-color: #fff; color: #fff; }
+.btn--outline:hover { background: #fff; color: var(--papis-black); }
+
+
+/* ---------- 9. Arrows, dots, pause ---------- */
+.hero__arrow {
+  position: absolute; top: 50%; z-index: 10; transform: translateY(-50%);
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgb(20 16 16 / .35); border: 0; cursor: pointer;
+  transition: background .2s ease;
+}
+.hero__arrow:hover { background: rgb(20 16 16 / .65); }
+.hero__arrow svg, .hero__pause svg {
+  width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.hero__arrow--prev { left: clamp(.5rem, 2vw, 1.5rem); }
+.hero__arrow--next { right: clamp(.5rem, 2vw, 1.5rem); }
+
+.hero__bar {
+  position: absolute; z-index: 10; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
+  display: flex; align-items: center; gap: .75rem;
+  background: rgb(20 16 16 / .45); padding: .45rem .7rem; border-radius: 999px;
+}
+.hero__dots { display: flex; gap: .5rem; }
+.hero__dot {
+  position: relative; width: 34px; height: 6px; padding: 0; border: 0; border-radius: 3px;
+  background: rgb(255 255 255 / .4); cursor: pointer; overflow: hidden;
+}
+/* the fill inside the active dot shows time until the next slide */
+.hero__dot::after {
+  content: ""; position: absolute; inset: 0; background: #fff;
+  transform: scaleX(0); transform-origin: left;
+}
+.hero__dot[aria-selected="true"]::after { animation: progress var(--interval, 6000ms) linear forwards; }
+.hero.is-paused .hero__dot[aria-selected="true"]::after { animation: none; transform: scaleX(1); }
+@keyframes progress { to { transform: scaleX(1); } }
+
+.hero__pause {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  background: none; border: 0; cursor: pointer; padding: 0;
+}
+.hero__pause svg { width: 18px; height: 18px; }
+.hero__pause .icon-play { display: none; fill: #fff; }
+.hero.is-paused .hero__pause .icon-play  { display: block; }
+.hero.is-paused .hero__pause .icon-pause { display: none; }
+.hero button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+
+/* ---------- 10. Mobile ---------- */
+@media (max-width: 760px) {
+  :root { --hero-height: clamp(520px, 78svh, 720px); }
+  .hero__arrow { display: none; }                    /* swipe instead */
+
+  .float--fajitas    { width: 62%; left: -16%; top: -6%; }
+  .float--mojarra    { width: 58%; right: -18%; top: -4%; }
+  .float--enchiladas { width: 58%; left: -16%; bottom: -6%; }
+  .float--aguachile  { width: 56%; right: -18%; bottom: -8%; }
+  .float--steak      { display: none; }
+
+  .hero__content--left { left: 50%; transform: translate(-50%, -50%); align-items: center; text-align: center; }
+  .hero__slide--photo::after { background: rgb(10 8 8 / .55); }
+  .hero__bg { object-position: 60% 50%; }
+
+  .collage {
+    grid-template-columns: 1fr 1fr; grid-template-rows: 1.2fr 1fr 1fr;
+    grid-template-areas: "b b" "a c" "d c";
+  }
+  .tile--e { display: none; }
+  .hero__content--badge { bottom: 5rem; }
+  .hero__content--badge .hero__buttons { flex-wrap: nowrap; padding: .5rem; gap: .5rem; }
+  .hero__content--badge .btn { padding: .65rem .95rem; font-size: .8rem; white-space: nowrap; }
+
+  .float--beer, .float--wine { display: none; }     /* only two drinks fit on a phone */
+  .float--margarita { height: 40%; left: 4%;  bottom: 9%; }
+  .float--mangonada { height: 40%; right: 2%; bottom: 9%; }
+  .hero__content--top { top: 12%; }
+
+  .btn { padding: .75rem 1.2rem; font-size: .9rem; }
+}
+
+/* Respect people who turn off animations in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+  .hero *, .hero *::before, .hero *::after {
+    animation: none !important; transition: none !important;
+  }
+  .hero__slide .hero__content > *, .float, .hero__slide--collage .tile { opacity: 1; transform: none; }
+  .float { transform: rotate(var(--rot, 0deg)); }
+}
