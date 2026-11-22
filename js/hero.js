@@ -4,7 +4,6 @@
    - Arrows, dots, pause/play button
    - Keyboard: ← / → when the slideshow has focus
    - Swipe on phones
-   - Pauses on hover, while focused, and when the tab is hidden
    - No autoplay for people who turned on "reduce motion"
    ============================================================ */
 (function () {
@@ -89,8 +88,8 @@
     restart();
   });
 
-  hero.addEventListener('mouseenter', () => { hoverPaused = true;  restart(); });
-  hero.addEventListener('mouseleave', () => { hoverPaused = false; restart(); });
+  /*hero.addEventListener('mouseenter', () => { hoverPaused = true;  restart(); });*/
+  /*hero.addEventListener('mouseleave', () => { hoverPaused = false; restart(); });*/
   hero.addEventListener('focusin',    () => { hoverPaused = true;  restart(); });
   hero.addEventListener('focusout',   e => {
     if (!hero.contains(e.relatedTarget)) { hoverPaused = false; restart(); }
