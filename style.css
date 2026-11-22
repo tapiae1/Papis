@@ -17,9 +17,6 @@
     --font-nav: "Oswald", sans-serif;
  }
 
- nav a.active {
-    color: #ff3131;
- }
 
  body {
     font-family: system-ui, sans-serif;
@@ -70,7 +67,7 @@
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     font-family: var(--font-nav);
     font-weight: 500;
     padding: 10px;
@@ -83,13 +80,72 @@
  nav ul {
     display: flex;
     flex-direction: row;
+    align-items: center;
     list-style: none;
-    gap: 40px;
+    gap: 32px;
  }
 
+ /* Nav links: uppercase signage look + gold underline that grows from the center */
  nav a {
+    position: relative;
     text-decoration: none;
     color: var(--darkbrown);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: color 0.2s ease;
+ }
+
+ nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+ }
+
+ nav ul a:hover,
+ nav ul a:focus-visible {
+    color: var(--burgundy);
+ }
+
+ nav ul a:hover::after,
+ nav ul a:focus-visible::after {
+    transform: scaleX(1);
+ }
+
+ /* Current page: red text, underline always showing */
+ nav a.active {
+    color: var(--red);
+ }
+
+ nav a.active::after {
+    background: var(--red);
+    transform: scaleX(1);
+ }
+
+ /* Order Online: red pill button, the header's main call to action */
+ nav a.nav-order {
+    font-size: 0.9em;
+    background: var(--red);
+    color: var(--cream);
+    padding: 0.3em 1em;
+    border-radius: 999px;
+    transition: background 0.2s ease, transform 0.2s ease;
+ }
+
+ nav a.nav-order::after {
+    display: none;
+ }
+
+ nav a.nav-order:hover,
+ nav a.nav-order:focus-visible {
+    background: var(--burgundy);
+    color: var(--cream);
+    transform: translateY(-2px);
  }
 
  main {
@@ -133,6 +189,8 @@
     margin-bottom: -6rem;
     position: relative;
     z-index: 2;
+    /* Lifts the logo off the hero where it hangs below the header */
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
  }
 
  .dish-header {
