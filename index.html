@@ -21,7 +21,7 @@
                 <li><a href="about.html">About</a></li>
                 <li><a href="menu.html">Menu</a></li>
             </ul>
-            <a href="index.html" class="logo"><img src="images/papis_logo_transparent.png" alt="Papi's Crestwood"></a>
+            <a href="index.html" class="logo"><img src="images/papis_logo_transparent.svg" alt="Papi's Crestwood"></a>
             <ul>
                 <li><a href="reviews.html">Reviews</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -29,39 +29,18 @@
         </nav>
     </header>
 
-
+    <main class="home">
     <section class="hero" aria-roledescription="carousel" aria-label="Papi's featured dishes and drinks"
         data-interval="6000">
 
         <div class="hero__track">
 
-            <!-- SLIDE 1 — Food spread on turquoise -->
-            <div class="hero__slide hero__slide--spread is-active" role="group" aria-roledescription="slide"
-                aria-label="1 of 4">
-                <img class="float float--fajitas" src="images/hero/cutout-fajitas.webp" alt="" fetchpriority="high">
-                <img class="float float--mojarra" src="images/hero/cutout-mojarra.webp" alt="">
-                <img class="float float--enchiladas" src="images/hero/cutout-enchiladas.webp" alt="">
-                <img class="float float--aguachile" src="images/hero/cutout-aguachile.webp" alt="">
-                <img class="float float--steak" src="images/hero/cutout-steak.webp" alt="">
-
-                <div class="hero__content hero__content--center">
-                    <span class="zigzag" aria-hidden="true"></span>
-                    <img class="hero__logo" src="images/hero/papis-logo.webp" alt="Papi's Mex Grill & Bar"
-                        fetchpriority="high">
-                    <span class="zigzag" aria-hidden="true"></span>
-                    <div class="hero__buttons">
-                        <a href="menu.html" class="btn btn--dark">View Menu</a>
-                        <a href="#order" class="btn btn--light">Order Online</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 2 — Full-bleed photo -->
-            <div class="hero__slide hero__slide--photo" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <!-- SLIDE 1 — Full-bleed photo -->
+            <div class="hero__slide hero__slide--photo is-active" role="group" aria-roledescription="slide" aria-label="1 of 4">
                 <img class="hero__bg" src="images/hero/photo-fajitas-dark.webp"
-                    alt="Sizzling steak fajitas with rice and beans">
+                    alt="Sizzling steak fajitas with rice and beans" fetchpriority="high">
                 <div class="hero__content hero__content--left">
-                    <img class="hero__logo" src="images/hero/papis-logo.webp" alt="Papi's Mex Grill & Bar">
+                    <img class="hero__logo" src="images/papis_logo_transparent.svg" alt="Papi's Mex Grill & Bar">
                     <div class="hero__buttons">
                         <a href="menu.html" class="btn btn--red">View Menu</a>
                         <a href="#order" class="btn btn--outline">Order Online</a>
@@ -69,8 +48,10 @@
                 </div>
             </div>
 
-            <!-- SLIDE 3 — Photo collage -->
-            <div class="hero__slide hero__slide--collage" role="group" aria-roledescription="slide" aria-label="3 of 4">
+
+            <!-- SLIDE 2 — Photo collage -->
+            <div class="hero__slide hero__slide--collage" role="group" aria-roledescription="slide"
+                aria-label="2  of 4">
                 <div class="collage">
                     <figure class="tile tile--a"><img src="images/hero/photo-fajitas-table.webp"
                             alt="Fajitas with pico de gallo and salsa"></figure>
@@ -91,6 +72,27 @@
                 </div>
             </div>
 
+        
+            <!-- SLIDE 3 — Food spread on turquoise -->
+            <div class="hero__slide hero__slide--spread" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                <img class="float float--fajitas" src="images/hero/cutout-fajitas.webp" alt="">
+                <img class="float float--mojarra" src="images/hero/cutout-mojarra.webp" alt="">
+                <img class="float float--enchiladas" src="images/hero/cutout-enchiladas.webp" alt="">
+                <img class="float float--aguachile" src="images/hero/cutout-aguachile.webp" alt="">
+                <!--<img class="float float--steak" src="images/hero/cutout-steak.webp" alt="">-->
+
+                <div class="hero__content hero__content--center">
+                    <span class="zigzag" aria-hidden="true"></span>
+                    <img class="hero__logo" src="images/papis_logo_transparent.svg" alt="Papi's Mex Grill & Bar"
+                        fetchpriority="high">
+                    <span class="zigzag" aria-hidden="true"></span>
+                    <div class="hero__buttons">
+                        <a href="menu.html" class="btn btn--dark">View Menu</a>
+                        <a href="#order" class="btn btn--light">Order Online</a>
+                    </div>
+                </div>
+            </div>
+
             <!-- SLIDE 4 — Bar / drinks on yellow -->
             <div class="hero__slide hero__slide--bar" role="group" aria-roledescription="slide" aria-label="4 of 4">
                 <img class="float float--beer" src="images/hero/cutout-beer.webp" alt="">
@@ -99,7 +101,7 @@
                 <img class="float float--wine" src="images/hero/cutout-wine.webp" alt="">
 
                 <div class="hero__content hero__content--top">
-                    <img class="hero__logo" src="images/hero/papis-logo.webp" alt="Papi's Mex Grill & Bar">
+                    <img class="hero__logo" src="images/papis_logo_transparent.svg" alt="Papi's Mex Grill & Bar">
                     <div class="hero__buttons">
                         <a href="#drinks" class="btn btn--dark">Drink Menu</a>
                         <a href="#order" class="btn btn--red">Order Online</a>
@@ -133,16 +135,26 @@
             </button>
         </div>
     </section>
-
-    <main>
-        <section id="welcome">
-            <h2>¡Bienvenido!</h2>
-        </section>
-        <section id="about">
-            <h2>About Us:</h2>
-        </section>
     </main>
-    <footer>Hours:</footer>
+
+    <footer>
+        <section>
+            <h2>Hours:</h2>
+        </section>
+
+        <section>
+            <h2>Contact:</h2>
+            <p><a href="tel:+15022903395">(502)290-3395</a></p>
+        </section>
+
+        <section>
+            <h2>Location:</h2>
+            <address>
+                13206 W US-42<br>
+                Prospect, KY  40059
+            </address>
+        </section>
+    </footer>
     <script src="js/hero.js" defer></script>
 </body>
 
