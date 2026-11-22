@@ -59,7 +59,7 @@
        linear-gradient(225deg, var(--zz-color) 25%, transparent 25%) right -7px / 14px 14px repeat-y,
        linear-gradient(315deg, var(--zz-color) 25%, transparent 25%) right -7px / 14px 14px repeat-y;
     opacity: .9;
-    --zz-color: var(--burgundy);
+    --zz-color: var(--darkbrown);
  }
 
 
