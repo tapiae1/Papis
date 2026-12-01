@@ -4,10 +4,12 @@
         <title>Papis Crestwood - About</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Papi's Mex Grill & Bar brings authentic, made-from-scratch Mexican food to Oldham County, Kentucky. Family dining and catering on US-42 in Prospect.">
         <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="css/about.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lora:ital,wght@0,400;0,500;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
     </head>
     <body>
         <header>
@@ -25,8 +27,114 @@
                 </ul>
             </nav>
         </header>
-        <main>
-            <section><h2>About page coming soon!</h2></section>
+
+        <main class="about">
+
+            <!-- 1. Intro: who we are, in one breath -->
+            <section class="about-intro">
+                <div class="about-intro__text">
+                    <p class="eyebrow">Hecho en casa &middot; Oldham County, KY</p>
+                    <h1>Real Mexican cooking, right here on US-42.</h1>
+                    <p class="lead">
+                        Papi's started with a simple idea: nobody in Oldham County should have to
+                        drive into Louisville for a plate of Mexican food that tastes like somebody's
+                        family made it. So we brought the kitchen to Prospect.
+                    </p>
+                </div>
+                <figure class="about-photo about-photo--tilt-right">
+                    <img src="images/hero/photo-fajitas-table.webp" width="1242" height="1177"
+                        alt="Sizzling fajitas on the table with pico de gallo and salsa">
+                </figure>
+            </section>
+
+            <!-- 2. The story: how we cook and why it matters -->
+            <section class="about-story">
+                <figure class="about-photo about-photo--tilt-left">
+                    <img src="images/hero/photo-mojarra.webp" width="1320" height="971" loading="lazy"
+                        alt="Whole fried mojarra served with rice and beans">
+                </figure>
+                <div class="about-story__text">
+                    <h2>Cooked like it's for family</h2>
+                    <p>
+                        There's no shortcut to a good plate of enchiladas, and we don't go looking for one.
+                        Our fajitas hit the table still sizzling. The mojarra comes out fried whole, head
+                        to tail, the way it's served on the coast. The mangonadas get a chamoy rim and a
+                        dusting of Taj&iacute;n, because that's how they're supposed to be.
+                    </p>
+                    <p>
+                        We're not a chain, and we don't want to feel like one. We want a place where the
+                        chips land on the table before you've opened the menu, where the staff remembers
+                        your usual, and where a Tuesday-night dinner feels a little like Sunday at
+                        abuela's house.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 3. What to expect: three short promises -->
+            <section class="about-values" aria-labelledby="values-heading">
+                <h2 id="values-heading" class="visually-hidden">What to expect at Papi's</h2>
+                <ul class="values-grid">
+                    <li>
+                        <h3>Bring the whole family</h3>
+                        <p>
+                            Push a few tables together. There's something on the menu for the kid who only
+                            eats cheese quesadillas, the abuela who'll tell you if the salsa is right, and
+                            the t&iacute;o who wants everything extra spicy.
+                        </p>
+                    </li>
+                    <li>
+                        <h3>Made the long way</h3>
+                        <p>
+                            Fresh salsa, slow-cooked meats, and recipes that taste like home. If it
+                            wouldn't make it onto our own family's table, it doesn't go on yours.
+                        </p>
+                    </li>
+                    <li>
+                        <h3>Your neighbors on 42</h3>
+                        <p>
+                            Prospect, Crestwood, Goshen, La Grange: this is home. Come in after the game,
+                            after church, or just because it's Thursday and nobody wants to cook.
+                        </p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 4. Catering -->
+            <section class="about-catering" id="catering">
+                <div class="about-catering__inner">
+                    <p class="eyebrow eyebrow--gold">Catering</p>
+                    <h2>Let Papi's cook for the party.</h2>
+                    <p>
+                        Graduation open house, office lunch, a birthday in the backyard, or the whole family
+                        in town for the holidays. Whatever you're celebrating, we'll put together a spread
+                        that fits your crowd, from taco trays and fajitas to rice, beans, chips and salsa,
+                        with enough for everybody and then some.
+                    </p>
+                    <ul class="occasions">
+                        <li>Graduations</li>
+                        <li>Birthdays</li>
+                        <li>Office lunches</li>
+                        <li>Showers &amp; weddings</li>
+                        <li>Team parties</li>
+                        <li>Holidays</li>
+                    </ul>
+                    <div class="about-buttons">
+                        <a href="tel:+15022903395" class="btn btn--gold">Call (502) 290-3395</a>
+                        <a href="contact.html" class="btn btn--gold">Ask About Catering</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Closing call to action -->
+            <section class="about-closing">
+                <h2>Come hungry. Bring everybody.</h2>
+                <p>13206 W US-42, Prospect, KY. Plenty of room at the table.</p>
+                <div class="about-buttons">
+                    <a href="menu.html" class="btn btn--gold">View Menu</a>
+                    <a href="index.html#order" class="btn btn--gold">Order Online</a>
+                </div>
+            </section>
+
         </main>
         <footer>
             <section>
@@ -57,4 +165,4 @@
             <p class="footer-bottom">&copy; 2026 Papi's Mex Grill &amp; Bar</p>
         </footer>
     </body>
-</html> 
+</html>

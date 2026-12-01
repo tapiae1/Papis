@@ -1,0 +1,304 @@
+/* ============================================================
+   Papi's Mex Grill & Bar — About page
+   ------------------------------------------------------------
+   1. Page frame + shared bits (eyebrow, headings, photos, buttons)
+   2. Intro
+   3. Story
+   4. Values
+   5. Catering
+   6. Closing call to action
+   7. Mobile
+   ============================================================ */
+
+
+/* ---------- 1. Page frame + shared bits ---------- */
+
+/* main is a flex row in style.css; the about page stacks full-width bands instead */
+.about {
+   display: block;
+   max-width: none;
+   padding: 0;
+   /* Warm, menu-style serif for paragraphs. Headings, labels and buttons set their own fonts. */
+   font-family: "Lora", Georgia, serif;
+   font-size: 1.05rem;
+   line-height: 1.65;
+}
+
+/* Every band centers its content in the same column width */
+.about-intro,
+.about-story,
+.values-grid,
+.about-catering__inner,
+.about-closing {
+   max-width: 1150px;
+   margin-inline: auto;
+}
+
+/* Small uppercase label that sits above a headline */
+.eyebrow {
+   font-family: var(--font-nav);
+   font-weight: 600;
+   text-transform: uppercase;
+   letter-spacing: 0.14em;
+   color: var(--red);
+   margin-bottom: 0.75rem;
+}
+
+.eyebrow--gold {
+   color: var(--gold);
+}
+
+.about h1,
+.about h2 {
+   font-family: var(--font-heading);
+   font-weight: 400;
+   line-height: 1.1;
+}
+
+.about h1 {
+   font-size: clamp(2.4rem, 5vw, 3.75rem);
+   margin-bottom: 1.25rem;
+}
+
+/* Overrides the centered, underlined `main section h2` from style.css */
+.about h2 {
+   font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+   text-align: left;
+   text-decoration: none;
+   margin-bottom: 1.25rem;
+}
+
+.about p + p {
+   margin-top: 1rem;
+}
+
+.lead {
+   font-size: 1.2rem;
+   max-width: 34em;
+}
+
+/* Photos sit in a cream frame with a gold block offset behind them */
+.about-photo {
+   position: relative;
+}
+
+.about-photo img {
+   display: block;
+   width: 100%;
+   height: auto;
+   aspect-ratio: 4 / 3;
+   object-fit: cover;
+   border: 8px solid #fff;
+   border-radius: 6px;
+   box-shadow: 14px 14px 0 var(--gold);
+}
+
+.about-photo--tilt-right {
+   transform: rotate(2deg);
+}
+
+.about-photo--tilt-left {
+   transform: rotate(-2deg);
+}
+
+.about-photo--tilt-left img {
+   box-shadow: -14px 14px 0 var(--red);
+}
+
+/* Buttons match the hero's pill buttons */
+.btn {
+   display: inline-block;
+   font-family: var(--font-nav);
+   font-weight: 600;
+   text-transform: uppercase;
+   letter-spacing: 0.1em;
+   padding: 0.85rem 1.6rem;
+   border-radius: 999px;
+   border: 2px solid transparent;
+   text-decoration: none;
+   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+   transform: translateY(-2px);
+}
+
+.btn--red          { background: var(--red); color: #fff; }
+.btn--red:hover    { background: var(--burgundy); }
+.btn--gold         { background: var(--gold); color: var(--darkbrown); }
+.btn--gold:hover   { background: var(--burgundy); color: var(--cream); }
+.btn--dark         { background: var(--darkbrown); color: #fff; }
+.btn--dark:hover   { background: var(--burgundy); }
+.btn--outline      { border-color: var(--cream); color: var(--cream); }
+.btn--outline:hover { background: var(--cream); color: var(--darkbrown); }
+
+.about-buttons {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 1rem;
+   margin-top: 2rem;
+}
+
+/* Hidden on screen but still read by screen readers */
+.visually-hidden {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip-path: inset(50%);
+   white-space: nowrap;
+}
+
+
+/* ---------- 2. Intro ---------- */
+.about-intro {
+   display: grid;
+   grid-template-columns: 1.1fr 1fr;
+   align-items: center;
+   gap: 4rem;
+   /* Extra top space so the hanging header logo clears the headline */
+   padding: 8rem 40px 5rem;
+}
+
+
+/* ---------- 3. Story ---------- */
+.about-story {
+   display: grid;
+   grid-template-columns: 1fr 1.1fr;
+   align-items: center;
+   gap: 4rem;
+   padding: 3rem 40px 6rem;
+}
+
+.about-story__text {
+   max-width: 36em;
+}
+
+
+/* ---------- 4. Values ---------- */
+.about-values {
+   background: var(--green);
+   color: var(--cream);
+   padding: 5rem 40px;
+}
+
+.values-grid {
+   list-style: none;
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 2.5rem;
+}
+
+.values-grid li {
+   border-top: 5px solid var(--gold);
+   padding-top: 1.25rem;
+}
+
+.values-grid h3 {
+   font-family: var(--font-nav);
+   font-weight: 600;
+   font-size: 1.35rem;
+   text-transform: uppercase;
+   letter-spacing: 0.06em;
+   color: var(--gold);
+   margin-bottom: 0.6rem;
+}
+
+
+/* ---------- 5. Catering ---------- */
+/* Dark photo band; the gradient keeps the text readable over the fajitas */
+.about-catering {
+   padding: 6rem 40px;
+   color: var(--cream);
+   background:
+      linear-gradient(90deg, rgba(43, 27, 23, 0.95) 35%, rgba(43, 27, 23, 0.55)),
+      url("../images/hero/photo-fajitas-dark.webp") center / cover;
+}
+
+.about-catering__inner > * {
+   max-width: 36em;
+}
+
+.about-catering h2 {
+   color: var(--cream);
+}
+
+.occasions {
+   list-style: none;
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.6rem;
+   margin-top: 1.75rem;
+}
+
+.occasions li {
+   font-family: var(--font-nav);
+   text-transform: uppercase;
+   letter-spacing: 0.08em;
+   font-size: 0.9rem;
+   padding: 0.35rem 0.9rem;
+   border: 1px solid var(--gold);
+   border-radius: 999px;
+   color: var(--gold);
+}
+
+
+/* ---------- 6. Closing call to action ---------- */
+.about-closing {
+   text-align: center;
+   padding: 6rem 40px;
+}
+
+.about .about-closing h2 {
+   text-align: center;
+}
+
+.about-closing p {
+   font-size: 1.15rem;
+}
+
+.about-closing .about-buttons {
+   justify-content: center;
+}
+
+
+/* ---------- 7. Mobile ---------- */
+@media (max-width: 860px) {
+   .about-intro,
+   .about-story {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding-inline: 24px;
+   }
+
+   /* On one column, put the story text above its photo */
+   .about-story__text {
+      order: -1;
+   }
+
+   .values-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+   }
+
+   .about-values,
+   .about-catering,
+   .about-closing {
+      padding: 4rem 24px;
+   }
+
+   .about-catering {
+      background:
+         linear-gradient(rgba(43, 27, 23, 0.9), rgba(43, 27, 23, 0.9)),
+         url("../images/hero/photo-fajitas-dark.webp") center / cover;
+   }
+
+   .about-photo img {
+      box-shadow: 10px 10px 0 var(--gold);
+   }
+
+   .about-photo--tilt-left img {
+      box-shadow: -10px 10px 0 var(--red);
+   }
+}

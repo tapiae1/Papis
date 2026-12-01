@@ -17,12 +17,20 @@
     --font-nav: "Oswald", sans-serif;
  }
 
-
  body {
     font-family: system-ui, sans-serif;
     line-height: 1.5;
     color: var(--darkbrown);
     background: var(--cream);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    /* Lets the zigzag frame below size itself to the whole page */
+    position: relative;
+    /* If content is wider than the window (e.g. the nav on a narrow screen),
+       grow the body to fit it so the frame reaches the real right edge */
+    width: fit-content;
+    min-width: 100%;
  }
 
  header {
@@ -37,19 +45,22 @@
     background-size: 50px 50px;
  }
 
- header::after {
+/* Zigzag frame around the whole page. `absolute` (not `fixed`) makes it
+   stretch to the bottom of the page instead of sticking to the window. */
+body:before {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 3;
     pointer-events: none;
     background:
        /* Top edge: teeth point down */
        linear-gradient(135deg, var(--zz-color) 25%, transparent 25%) -7px top / 14px 14px repeat-x,
        linear-gradient(225deg, var(--zz-color) 25%, transparent 25%) -7px top / 14px 14px repeat-x,
 
-       /* Bottom edge: teeth point up */
+       /* Bottom edge: teeth point up
        linear-gradient(45deg, var(--zz-color) 25%, transparent 25%) -7px bottom / 14px 14px repeat-x,
-       linear-gradient(315deg, var(--zz-color) 25%, transparent 25%) -7px bottom / 14px 14px repeat-x,
+       linear-gradient(315deg, var(--zz-color) 25%, transparent 25%) -7px bottom / 14px 14px repeat-x,*/
 
        /* Left edge: teeth point right */
        linear-gradient(135deg, var(--zz-color) 25%, transparent 25%) left -7px / 14px 14px repeat-y,
@@ -60,8 +71,7 @@
        linear-gradient(315deg, var(--zz-color) 25%, transparent 25%) right -7px / 14px 14px repeat-y;
     opacity: .9;
     --zz-color: var(--darkbrown);
- }
-
+ } 
 
  nav {
     display: grid;
@@ -135,6 +145,9 @@
     padding: 0.3em 1em;
     border-radius: 999px;
     transition: background 0.2s ease, transform 0.2s ease;
+    /* Keep "Order Online" on one line as a single pill, even when the nav is tight */
+    white-space: nowrap;
+    display: inline-block;
  }
 
  nav a.nav-order::after {
@@ -155,6 +168,7 @@
     display: flex;
     flex-direction: row;
     gap: 30px;
+    width: 100%;
  }
 
  /* Footer: dark band that mirrors the cream header */
@@ -167,6 +181,7 @@
     background-color: var(--darkbrown);
     color: var(--cream);
     text-align: center;
+    margin-top: auto;
  }
 
  /* Zig-zag along the top edge, teeth pointing down into the footer */
@@ -296,5 +311,5 @@
     display: block;
     width: 100%;
     margin: 12px auto 0;
-    border-top: 1px solid rgba(245, 240, 230, 0.4);
+    border-top: 1px solid var(--darkbrown);
  }
