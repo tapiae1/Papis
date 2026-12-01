@@ -90,7 +90,8 @@
 
   /*hero.addEventListener('mouseenter', () => { hoverPaused = true;  restart(); });*/
   /*hero.addEventListener('mouseleave', () => { hoverPaused = false; restart(); });*/
-  hero.addEventListener('focusin',    () => { hoverPaused = true;  restart(); });
+  hero.addEventListener('focusin',    e => { if ( e.target.matches(':focus-visible"')) {hoverPaused = true; restart();}
+  });
   hero.addEventListener('focusout',   e => {
     if (!hero.contains(e.relatedTarget)) { hoverPaused = false; restart(); }
   });
